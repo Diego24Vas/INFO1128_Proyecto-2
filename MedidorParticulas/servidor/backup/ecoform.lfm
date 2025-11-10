@@ -1,0 +1,240 @@
+object MainEcoForm: TMainEcoForm
+  Left = 242
+  Height = 632
+  Top = 188
+  Width = 1400
+  Caption = 'EcoMonitor'
+  ClientHeight = 632
+  ClientWidth = 1400
+  Color = 2105376
+  Position = poScreenCenter
+  LCLVersion = '4.2.0.0'
+  WindowState = wsMaximized
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object ControlPanel: TPanel
+    Left = 0
+    Height = 120
+    Top = 0
+    Width = 1400
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 120
+    ClientWidth = 1400
+    Color = 3355443
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object ActivateBtn: TButton
+      Left = 20
+      Height = 35
+      Top = 20
+      Width = 180
+      Caption = 'Activar Sistema'
+      Color = 6579300
+      Font.Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Ubuntu'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = ActivateBtnClick
+    end
+    object CaptureBtn: TButton
+      Left = 220
+      Height = 35
+      Top = 20
+      Width = 160
+      Caption = 'Capturar'
+      Color = clGray
+      Font.Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Ubuntu'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+      OnClick = CaptureBtnClick
+    end
+    object SensorFilter: TComboBox
+      Left = 400
+      Height = 29
+      Top = 20
+      Width = 250
+      Color = 5263440
+      Font.Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Ubuntu'
+      ItemHeight = 0
+      Items.Strings = (
+        'Todos los sensores'
+        'Sensor 1'
+        'Sensor 2'
+        'Sensor 3'
+        'Sensor 4'
+        'Sensor 5'
+        'Sensor 6'
+        'Sensor 7'
+        'Sensor 8'
+        'Sensor 9'
+        'Sensor 10'
+      )
+      ParentFont = False
+      Style = csDropDownList
+      TabOrder = 2
+      OnChange = SensorFilterChange
+    end
+    object SystemStatusLabel: TLabel
+      Left = 680
+      Height = 18
+      Top = 30
+      Width = 114
+      Caption = 'Sistema detenido'
+      Font.Color = 10526880
+      Font.Height = -13
+      Font.Name = 'Ubuntu'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object ExitBtn: TButton
+      Left = 1250
+      Height = 35
+      Top = 20
+      Width = 120
+      Caption = 'Salir'
+      Color = 4210752
+      Font.Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Ubuntu'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+      OnClick = ExitBtnClick
+    end
+    object ReceivedDataLabel: TLabel
+      Left = 20
+      Height = 16
+      Top = 70
+      Width = 59
+      Caption = 'Muestras: 0'
+      Font.Color = 10526880
+      Font.Height = -11
+      Font.Name = 'Ubuntu'
+      ParentFont = False
+    end
+    object ActiveSensorLabel: TLabel
+      Left = 224
+      Height = 16
+      Top = 70
+      Width = 46
+      Caption = 'Sensor: -'
+      Font.Color = 10526880
+      Font.Height = -11
+      Font.Name = 'Ubuntu'
+      ParentFont = False
+    end
+    object LastReadingLabel: TLabel
+      Left = 384
+      Height = 16
+      Top = 70
+      Width = 42
+      Caption = 'PM2.5: -'
+      Font.Color = 10526880
+      Font.Height = -11
+      Font.Name = 'Ubuntu'
+      ParentFont = False
+    end
+    object TempLabel: TLabel
+      Left = 536
+      Height = 16
+      Top = 70
+      Width = 38
+      Caption = 'Temp: -'
+      Font.Color = 10526880
+      Font.Height = -11
+      Font.Name = 'Ubuntu'
+      ParentFont = False
+    end
+    object PressLabel: TLabel
+      Left = 712
+      Height = 16
+      Top = 70
+      Width = 37
+      Caption = 'Press: -'
+      Font.Color = 10526880
+      Font.Height = -11
+      Font.Name = 'Ubuntu'
+      ParentFont = False
+    end
+  end
+  object MainChartPanel: TPanel
+    Left = 0
+    Height = 512
+    Top = 120
+    Width = 1400
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 512
+    ClientWidth = 1400
+    Color = 2105376
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object EcoChart: TChart
+      Left = 16
+      Height = 540
+      Top = 48
+      Width = 1360
+      AxisList = <      
+        item
+          Grid.Color = 5263440
+          Intervals.Count = 12
+          Intervals.MaxLength = 10
+          Intervals.MinLength = 5
+          Marks.LabelFont.Color = clSilver
+          Marks.Visible = False
+          Marks.Format = '%2:s'
+          Marks.LabelBrush.Style = bsClear
+          Marks.Style = smsLabel
+          Minors = <>
+          Title.LabelBrush.Style = bsClear
+        end      
+        item
+          Grid.Color = 5263440
+          Intervals.MaxLength = 15
+          Marks.LabelFont.Color = clSilver
+          Marks.Format = '%2:s'
+          Marks.LabelBrush.Style = bsClear
+          Marks.Style = smsLabel
+          Minors = <>
+          Range.UseMin = True
+          Title.LabelBrush.Style = bsClear
+        end>
+      BackColor = 3355443
+      Legend.Alignment = laBottomCenter
+      Legend.ColumnCount = 10
+      Legend.Font.Color = clSilver
+      Legend.Font.Height = -9
+      Legend.Font.Name = 'Ubuntu'
+      Legend.Visible = True
+      Margins.Left = 100
+      Margins.Top = 20
+      Margins.Right = 20
+      Margins.Bottom = 80
+      Title.Text.Strings = (
+        'TAChart'
+      )
+    end
+    object ChartInfoLabel: TLabel
+      Left = 16
+      Height = 17
+      Top = 16
+      Width = 364
+      Caption = 'Eje X: Tiempo (muestras) | Eje Y: Material Particulado PM 2.5 (μg/m³)'
+      Font.Color = 10526880
+      Font.Height = -12
+      Font.Name = 'Ubuntu'
+      Font.Style = [fsItalic]
+      ParentFont = False
+    end
+  end
+end

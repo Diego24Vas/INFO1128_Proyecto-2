@@ -1,0 +1,421 @@
+object MainForm: TMainForm
+  Left = 848
+  Height = 528
+  Top = 250
+  Width = 744
+  Caption = 'IMAGE HTTP SERVER'
+  ClientHeight = 528
+  ClientWidth = 744
+  Menu = MainMenu1
+  Position = poScreenCenter
+  LCLVersion = '4.2.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object PanelControls: TPanel
+    Left = 24
+    Height = 640
+    Top = 24
+    Width = 714
+    Anchors = [akTop, akLeft, akRight]
+    ClientHeight = 640
+    ClientWidth = 714
+    TabOrder = 0
+    object btnStartServer: TButton
+      Left = 13
+      Height = 26
+      Top = 13
+      Width = 96
+      Caption = 'Iniciar Servidor'
+      TabOrder = 0
+      OnClick = btnStartServerClick
+    end
+    object btnStopServer: TButton
+      Left = 122
+      Height = 26
+      Top = 13
+      Width = 96
+      Caption = 'Detener Servidor'
+      Enabled = False
+      TabOrder = 1
+      OnClick = btnStopServerClick
+    end
+    object btnClearImages: TButton
+      Left = 272
+      Height = 26
+      Top = 13
+      Width = 96
+      Caption = 'Limpiar Imágenes'
+      TabOrder = 2
+      OnClick = btnClearImagesClick
+    end
+    object btnExit: TButton
+      Left = 624
+      Height = 26
+      Top = 13
+      Width = 64
+      Caption = 'Salir'
+      TabOrder = 3
+      OnClick = btnExitClick
+    end
+    object lblPort: TLabel
+      Left = 448
+      Height = 17
+      Top = 6
+      Width = 40
+      Caption = 'Puerto:'
+      ParentColor = False
+    end
+    object edtPort: TEdit
+      Left = 448
+      Height = 34
+      Top = 19
+      Width = 64
+      TabOrder = 4
+      Text = '8080'
+    end
+    object lblStatus: TLabel
+      Left = 13
+      Height = 17
+      Top = 45
+      Width = 101
+      Caption = 'Estado: Detenido'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblImageCount: TLabel
+      Left = 13
+      Height = 17
+      Top = 544
+      Width = 87
+      Caption = 'Imágenes: 0/25'
+      ParentColor = False
+    end
+  end
+  object PanelImages: TPanel
+    Left = 160
+    Height = 382
+    Top = 120
+    Width = 424
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    ClientHeight = 382
+    ClientWidth = 424
+    TabOrder = 1
+    object Panel1: TPanel
+      Left = 13
+      Height = 72
+      Top = 13
+      Width = 72
+      Caption = 'Imagen 1'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+    end
+    object Panel2: TPanel
+      Left = 94
+      Height = 72
+      Top = 13
+      Width = 72
+      Caption = 'Imagen 2'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+    end
+    object Panel3: TPanel
+      Left = 176
+      Height = 72
+      Top = 13
+      Width = 72
+      Caption = 'Imagen 3'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+    end
+    object Panel4: TPanel
+      Left = 258
+      Height = 72
+      Top = 13
+      Width = 72
+      Caption = 'Imagen 4'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+    end
+    object Panel5: TPanel
+      Left = 339
+      Height = 72
+      Top = 13
+      Width = 72
+      Caption = 'Imagen 5'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+    end
+    object Panel6: TPanel
+      Left = 13
+      Height = 72
+      Top = 94
+      Width = 72
+      Caption = 'Imagen 6'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 5
+    end
+    object Panel7: TPanel
+      Left = 94
+      Height = 72
+      Top = 94
+      Width = 72
+      Caption = 'Imagen 7'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 6
+    end
+    object Panel8: TPanel
+      Left = 176
+      Height = 72
+      Top = 94
+      Width = 72
+      Caption = 'Imagen 8'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 7
+    end
+    object Panel9: TPanel
+      Left = 258
+      Height = 72
+      Top = 94
+      Width = 72
+      Caption = 'Imagen 9'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 8
+    end
+    object Panel10: TPanel
+      Left = 339
+      Height = 72
+      Top = 94
+      Width = 72
+      Caption = 'Imagen 10'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 9
+    end
+    object Panel11: TPanel
+      Left = 13
+      Height = 72
+      Top = 176
+      Width = 72
+      Caption = 'Imagen 11'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 10
+    end
+    object Panel12: TPanel
+      Left = 94
+      Height = 72
+      Top = 176
+      Width = 72
+      Caption = 'Imagen 12'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 11
+    end
+    object Panel13: TPanel
+      Left = 176
+      Height = 72
+      Top = 176
+      Width = 72
+      Caption = 'Imagen 13'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 12
+    end
+    object Panel14: TPanel
+      Left = 258
+      Height = 72
+      Top = 176
+      Width = 72
+      Caption = 'Imagen 14'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 13
+    end
+    object Panel15: TPanel
+      Left = 339
+      Height = 72
+      Top = 176
+      Width = 72
+      Caption = 'Imagen 15'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 14
+    end
+    object Panel16: TPanel
+      Left = 13
+      Height = 72
+      Top = 258
+      Width = 72
+      Caption = 'Imagen 16'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 15
+    end
+    object Panel17: TPanel
+      Left = 94
+      Height = 72
+      Top = 258
+      Width = 72
+      Caption = 'Imagen 17'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 16
+    end
+    object Panel18: TPanel
+      Left = 176
+      Height = 72
+      Top = 258
+      Width = 72
+      Caption = 'Imagen 18'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 17
+    end
+    object Panel19: TPanel
+      Left = 258
+      Height = 72
+      Top = 258
+      Width = 72
+      Caption = 'Imagen 19'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 18
+    end
+    object Panel20: TPanel
+      Left = 339
+      Height = 72
+      Top = 258
+      Width = 72
+      Caption = 'Imagen 20'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 19
+    end
+    object Panel21: TPanel
+      Left = 13
+      Height = 72
+      Top = 339
+      Width = 72
+      Caption = 'Imagen 21'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 20
+    end
+    object Panel22: TPanel
+      Left = 94
+      Height = 72
+      Top = 339
+      Width = 72
+      Caption = 'Imagen 22'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 21
+    end
+    object Panel23: TPanel
+      Left = 176
+      Height = 72
+      Top = 339
+      Width = 72
+      Caption = 'Imagen 23'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 22
+    end
+    object Panel24: TPanel
+      Left = 258
+      Height = 72
+      Top = 339
+      Width = 72
+      Caption = 'Imagen 24'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 23
+    end
+    object Panel25: TPanel
+      Left = 339
+      Height = 72
+      Top = 339
+      Width = 72
+      Caption = 'Imagen 25'
+      Font.Height = -9
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 24
+    end
+  end
+  object Timer1: TTimer
+    Left = 40
+    Top = 344
+  end
+  object MainMenu1: TMainMenu
+    Left = 40
+    Top = 416
+    object miServer: TMenuItem
+      Caption = 'Servidor'
+      object miStartServer: TMenuItem
+        Caption = 'Iniciar Servidor'
+        OnClick = btnStartServerClick
+      end
+      object miStopServer: TMenuItem
+        Caption = 'Detener Servidor'
+        Enabled = False
+        OnClick = btnStopServerClick
+      end
+      object miSeparator1: TMenuItem
+        Caption = '-'
+      end
+      object miExit: TMenuItem
+        Caption = 'Salir'
+        OnClick = btnExitClick
+      end
+    end
+    object miEdit: TMenuItem
+      Caption = 'Editar'
+      object miClearImages: TMenuItem
+        Caption = 'Limpiar Imágenes'
+        OnClick = btnClearImagesClick
+      end
+    end
+    object miHelp: TMenuItem
+      Caption = 'Ayuda'
+      object miAbout: TMenuItem
+        Caption = 'Acerca de...'
+      end
+    end
+  end
+end
